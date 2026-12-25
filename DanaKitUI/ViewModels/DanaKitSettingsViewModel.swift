@@ -179,11 +179,6 @@ class DanaKitSettingsViewModel: ObservableObject {
         insulinType = type
     }
 
-    func getLogs() -> [URL] {
-        log.info(pumpManager.state.debugDescription)
-        return log.getDebugLogs()
-    }
-
     #if DEBUG
     func readDebugTempBasalHistory() {
         // Also blocks the other pump actions on this screen
