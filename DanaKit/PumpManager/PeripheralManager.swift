@@ -92,7 +92,7 @@ class PeripheralManager: NSObject {
         }
 
         let isHistoryPacket = self.isHistoryPacket(opCode: command)
-        let timeout = !isHistoryPacket ? TimeInterval.seconds(4) : TimeInterval.seconds(21)
+        let timeout = packet.responseTimeout ?? (!isHistoryPacket ? TimeInterval.seconds(4) : TimeInterval.seconds(21))
 
         while !data.isEmpty {
             let end = min(20, data.count)

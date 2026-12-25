@@ -38,6 +38,12 @@ class DanaKitSettingsViewModel: ObservableObject {
     @Published var isSuspended: Bool = false
     @Published var basalRate: Double?
 
+    #if DEBUG
+    @Published var isReadingDebugHistory = false
+    @Published var showingDebugHistory = false
+    @Published var debugHistoryText = ""
+    #endif
+
     private let log = DanaLogger(category: "SettingsView")
     private(set) var insulinType: InsulinType = .novolog
     private(set) var pumpManager: DanaKitPumpManager
@@ -177,6 +183,23 @@ class DanaKitSettingsViewModel: ObservableObject {
         log.info(pumpManager.state.debugDescription)
         return log.getDebugLogs()
     }
+
+    #if DEBUG
+    func readDebugTempBasalHistory() {
+        // Also blocks the other pump actions on this screen
+        isSyncing = true
+        isReadingDebugHistory = true
+
+        pumpManager.debugReadTempBasalHistory { history in
+            DispatchQueue.main.async {
+                self.isSyncing = false
+                self.isReadingDebugHistory = false
+                self.debugHistoryText = history.text
+                self.showingDebugHistory = true
+            }
+        }
+    }
+    #endif
 
     func toggleBleMode() {
         pumpManager.toggleBluetoothMode()

@@ -1,9 +1,17 @@
+import Foundation
+
 protocol DanaKitBasePacket {
     var name: String { get }
     var opCode: UInt8 { get }
+    /// Overrides how long to wait for the response. Nil uses the default
+    var responseTimeout: TimeInterval? { get }
 
     func generate() throws -> Data
     func parse(data: Data, usingUtc: Bool?) -> any DanaParsePacketProtocol
+}
+
+extension DanaKitBasePacket {
+    var responseTimeout: TimeInterval? { nil }
 }
 
 protocol DanaParsePacketProtocol: Codable {

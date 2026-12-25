@@ -523,6 +523,22 @@ struct DanaKitSettingsView: View {
                     ActivityViewController(activityItems: viewModel.getLogs())
                 })
 
+                #if DEBUG
+                Button(action: { viewModel.readDebugTempBasalHistory() }) {
+                    HStack {
+                        Text(verbatim: "Read temp basal history (debug)")
+                        Spacer()
+                        if viewModel.isReadingDebugHistory {
+                            ActivityIndicator(isAnimating: .constant(true), style: .medium)
+                        }
+                    }
+                }
+                .disabled(viewModel.isUpdatingPumpState || viewModel.isSyncing)
+                .sheet(isPresented: $viewModel.showingDebugHistory) {
+                    DanaKitDebugHistoryView(text: viewModel.debugHistoryText)
+                }
+                #endif
+
                 Button(action: { viewModel.showingDeleteConfirmation = true }) {
                     Text("Delete Pump", comment: "Label for PumpManager deletion button")
                         .foregroundColor(guidanceColors.critical)
